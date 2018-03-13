@@ -14,8 +14,16 @@ fastlane入れろと言われる
 ・Apple Developer Program へ登録する（有料１２０００円弱）
 　（個人として登録する場合も、身分証明のため、免許証の写メを送る必要がある）
 ・VSメニュー＞ユーザー設定＞「Apple Developerのアカウント」の下側＋ボタンでアカウントの追加
-・
-・
+・Xcodeの代替として fastlane を用いて、証明書の作成やらプロビジョニングファイルの管理やらを行う。
+　https://developer.xamarin.com/ja-jp/guides/ios/deployment,_testing,_and_metrics/provisioning/fastlane/match/
+
+・fastlane match adhoc エラー
+ 「could not read Username for 'https://github.com': terminal prompts disabled」
+ 一度 fetch して git の username （ArtefactGitHub）入力して、再度試すと通った。
+  AppleID の入力
+  keychain にアクセスするためログイン時パスワードの入力
+  パスフレーズの設定（ele04~）
+  アプリ identifier の入力（VS の info.plist の「バンドル識別子（com.~.~）」
 ・
 ・
 ・
