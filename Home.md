@@ -24,11 +24,14 @@ fastlane入れろと言われる
   keychain にアクセスするためログイン時パスワードの入力  
   パスフレーズの設定（el1）  
   アプリ identifier の入力（VS の info.plist の「バンドル識別子（com.~.~）」  
-・
-・
-・
-・
-・
+
+---
+・iOSバンドル署名　iPhone Simulator > iPhone
+・配布（distribution?) > Adhoc でビルド
+・「codesignは、キーチェーンに含まれるキー"〜〜"へアクセスしようとしています。」でログインパス入力。
+・端末で起動を確認
+
+---
 
 
 ---
