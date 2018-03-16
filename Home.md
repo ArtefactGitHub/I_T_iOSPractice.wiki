@@ -36,9 +36,20 @@ fastlane入れろと言われる
 　 https://qiita.com/satoken0417/items/479bcdf91cff2634ffb1  
 　　→ 「ERROR: While executing gem ... (Errno::EPERM) とかのエラーが出てる」  
   　　http://www.project-unknown.jp/entry/cocoapods-high-sierra  
-・  
-・  
-・  
+・bundler のインストール  
+  同様に「sudo gem install -n /usr/local/bin bundler」  
+・fastlane の初期化  
+　　「bundle exec fastlane init」するも Xcode プロジェクト上で実行しろとなる  
+  諦める  
+・match の初期化  
+  「bundle exec fastlane match init」  
+  「./fastlane/Matchfile」が作成されるので、それぞれ設定する。  
+```
+  "git_url"："https://github〜〜.git"
+  "type":"development"
+  "app_identifier":"com.〜〜"
+  "username":"〜〜@gmail.com"
+```
 ・  
 ・  
 ・  
