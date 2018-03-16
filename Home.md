@@ -50,12 +50,19 @@ fastlane入れろと言われる
   "app_identifier":"com.〜〜"
   "username":"〜〜@gmail.com"
 ```
+・match の実行  
+ 「bundle exec fastlane match adhoc」  
+ ※パスフレーズを求められる。"e1"    
 ・  
 ・  
 ・  
 ・  
 ・  
-・  
+
+## メモ
+・スタティックリンクライブラリ
+　　プロジェクト設定＞iOSビルド＞追加のmtouch引数、で  
+ 「-lnative $(ProjDir)../〜〜/libnative.a」のような感じだったか  
 
 
 
