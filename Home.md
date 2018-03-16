@@ -32,6 +32,20 @@ fastlane入れろと言われる
 ・端末で起動を確認
 
 ---
+・CocoaPods のインストール  
+　 https://qiita.com/satoken0417/items/479bcdf91cff2634ffb1  
+　　→ 「ERROR: While executing gem ... (Errno::EPERM) とかのエラーが出てる」  
+  　　http://www.project-unknown.jp/entry/cocoapods-high-sierra  
+・  
+・  
+・  
+・  
+・  
+・  
+・  
+・  
+・  
+
 
 
 ---
