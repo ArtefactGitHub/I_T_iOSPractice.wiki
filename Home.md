@@ -66,6 +66,13 @@ fastlane入れろと言われる
 
 ## Fastlane で Xamarin ビルド用のサードパーティのプラグイン
 ・https://github.com/punksta/fastlane-plugin-xamarin_build  
+　※まだ試していない  
+
+## 別のプラグイン
+・「fastlane-plugin-souyuz」  
+　https://www.bountysource.com/issues/16730220-using-fastlane-with-xamarin  
+　https://github.com/voydz/souyuz  
+　エラー出て結局分からず「Not able to find any project in solution, that matches the platform `ios`」  
 ・  
 ・  
 
