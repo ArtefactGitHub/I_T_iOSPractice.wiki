@@ -53,9 +53,19 @@ fastlane入れろと言われる
 ・match の実行  
  「bundle exec fastlane match adhoc」  
  ※パスフレーズを求められる。"e1"    
-・  
-・  
-・  
+
+## Match は出来るが、ビルド出来ないっぽい
+・「bundle exec fastlane test_adhoc」とビルドやってみたが、  
+　「Error setting value 'MyApp.xcworkspace' for option 'workspace」と出る。  
+　Xcode をサポートしているだけなので、Visual Studio for Mac では出来ないっぽい？  
+
+## Fastlane 公式で Xamarin サポートしていないって言ってる
+　サポートしてないし、ロードマップも無い。  
+　サードパーティのプラグイン試してみたら、と。  
+　https://github.com/fastlane/fastlane/issues/9857    
+
+## Fastlane で Xamarin ビルド用のサードパーティのプラグイン
+・https://github.com/punksta/fastlane-plugin-xamarin_build  
 ・  
 ・  
 
@@ -64,6 +74,9 @@ fastlane入れろと言われる
 　　プロジェクト設定＞iOSビルド＞追加のmtouch引数、で  
  「-lnative $(ProjDir)../〜〜/libnative.a」のような感じだったか  
 
+・MS Build? でビルド
+　Visual Studio Team services　　
+　http://noranuk0.hatenablog.com/entry/2016/11/09/003200　　
 
 
 ---
