@@ -67,6 +67,7 @@ fastlane入れろと言われる
 ## Fastlane で Xamarin ビルド用のサードパーティのプラグイン
 ・https://github.com/punksta/fastlane-plugin-xamarin_build  
 　※まだ試していない  
+　→ 「更に別のプラグイン」がそれにあたる  
 
 ## 別のプラグイン
 ・「fastlane-plugin-souyuz」  
@@ -80,6 +81,19 @@ fastlane入れろと言われる
 　「bundle exec fastlane update_plugins 〜〜」やるも更新されない。  
 　しょうがないので Git クローンして lib 以下を取得して置き換えたところ、ビルド成功！    
 ・  
+
+# 再度 souyuz
+・結論から言うと、コマンド打ち間違いとライブラリの仕様バグ  
+・コマンド打ち間違い  
+　　×：「bundle exec souyuz example」  
+　　○：「bundle exec fastlane ios example」  
+
+・プロジェクト名に "ios" などプラットフォーム名が入っていないとエラーになる  
+　カレントディレクトリの "*.sln" でソリューションファイルを検知し、  
+　ファイル１行ずつ走査して "Project" で始まる行を " で split した配列を取得し、  
+　配列[3] をプロジェクトファイル名とし、その名前に "ios" などプラットフォーム名が入っていないとエラーになる。  
+　https://github.com/voydz/souyuz/blob/ee6e13d21197bea5d58bb272988e06027dd358cb/lib/souyuz/detect_values.rb  
+
 
 ## メモ
 ・スタティックリンクライブラリ
