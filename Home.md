@@ -73,7 +73,12 @@ fastlane入れろと言われる
 　https://www.bountysource.com/issues/16730220-using-fastlane-with-xamarin  
 　https://github.com/voydz/souyuz  
 　エラー出て結局分からず「Not able to find any project in solution, that matches the platform `ios`」  
-・  
+
+# 更に別のプラグイン
+・https://github.com/punksta/fastlane-plugin-xamarin_build  
+・Git 更新入っていないようで、Xamarin Studio でビルドしようとしているので  
+　「bundle exec fastlane update_plugins 〜〜」やるも更新されない。  
+　しょうがないので Git クローンして lib 以下を取得して置き換えたところ、ビルド成功！    
 ・  
 
 ## メモ
