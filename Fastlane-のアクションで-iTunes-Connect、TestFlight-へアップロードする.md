@@ -1,4 +1,4 @@
-iTunes Connect へのアップロード  
+## iTunes Connect へのアップロード  
 https://docs.fastlane.tools/actions/upload_to_app_store/
 
 ```
