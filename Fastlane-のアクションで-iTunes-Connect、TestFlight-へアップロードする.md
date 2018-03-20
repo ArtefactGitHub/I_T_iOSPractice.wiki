@@ -13,6 +13,19 @@ Your Apple ID Username:
 ```
 と入力を促されてしまうので、 username:~~ とオプション指定した方が良さそう。  
 
+```
+Missing Info.plist value - A value for the Info.plist key 'CFBundleIconName' is missing in the bundle 'com.artefact.PracticeOpenGL'. Apps built with iOS 11 or later SDK must supply app icons in an asset catalog and must also provide a value for this Info.plist key.
+```
+AppIcon が設定されていないと iTunes Connect への deliver アクションが通らない。  
+http://d.hatena.ne.jp/kazukingband/20171012/1507810556  
+↑を参考に、App Icon など10数種類のアイコンを指定する。  
+
+```
+ERROR ITMS-90717: "Invalid App Store Icon. The App Store Icon in the asset catalog in 'PracticeOpenGL.app' can't be transparent nor contain an alpha channel."
+```
+App Store Icon(1024×1024)に透明部分（アルファチャンネル）が設定されていると起きるエラー  
+https://qiita.com/H_Crane/items/10a1be7f4a2809c698cd
+透過無くして再 deliver でアクションが通った。  
 
 ## TestFlight  
 https://docs.fastlane.tools/actions/pilot/
