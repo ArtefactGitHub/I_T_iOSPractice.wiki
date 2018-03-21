@@ -57,3 +57,19 @@ https://qiita.com/hkomo746/items/3f659f961a02ec8ceafd
 基本 increment_build-number で問題無い。  
 直接指定する場合は、increment_build_number(build_number: "1.1.1.2") とすれば良さそう。  
 https://docs.fastlane.tools/actions/increment_build_number/  
+
+```
+Apple Generic Versioning is not enabled in this project.
+Before being able to increment and read the version number from your Xcode project, you first need to setup your project properly
+```
+Xcode プロジェクトじゃないとバージョンをインクリメンタル出来ない。  
+```
+_build_version = get_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion")
+_new_version = _build_version.succ
+set_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion", value: _new_version)
+```
+バージョンの指定がない場合、↑で対応。  
+
+
+push_to_git_remote  
+https://qiita.com/takecian/items/1b33c8dcb26db70e917e  
