@@ -1,3 +1,7 @@
+### 参考リンク
+https://qiita.com/Raugh/items/9e803fbb03391cf1b388  
+https://dev.classmethod.jp/smartphone/testflight-whole-process-2016-spring-01/　　
+
 ### iTunesConnectテストユーザ(内部テストユーザ)の追加について
 テスターの追加方法  
 https://dev.classmethod.jp/smartphone/testflight-whole-process-2016-spring-01/  
@@ -8,7 +12,13 @@ https://help.apple.com/itunes-connect/developer/#/dev839fb66e9
 ```
 ※既に他のAppleDeveloperProgramに紐付いているAppleIDなど内部テストユーザとして追加できない場合は、以下の外部テストユーザとして追加する必要がある。  
 ```
-https://qiita.com/Raugh/items/9e803fbb03391cf1b388  
+
+・テスト用端末で Apple ID サインインする  
+・TestFlight アプリを入れるため、App Store でサインインする  
+　　住所登録など必要  
+
+・TestFlight 起動？  
+　　※未検証  
 
 ### TestFlight の運用方法について
 ```
@@ -19,3 +29,6 @@ https://qiita.com/Raugh/items/9e803fbb03391cf1b388
 TestFlightの外部テスターとして利用してもらうということになる。  
 ```
 https://qiita.com/koyopro/items/323e457cc39a75534aae  
+
+「申請するAppをそのままの状態で事前に確認出来る」点がメリットか。  
+（プロモーションコードから取得するアプリのチェックと同じ感じか？）  
