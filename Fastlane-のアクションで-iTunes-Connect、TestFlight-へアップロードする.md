@@ -69,6 +69,7 @@ _new_version = _build_version.succ
 set_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion", value: _new_version)
 ```
 バージョンの指定がない場合、↑で対応。  
+**※1.0.0.9 の次は 1.0.1.0 になってしまうので注意。**  
 
 --- 
 
