@@ -70,12 +70,23 @@ set_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion", value: _new_
 ```
 バージョンの指定がない場合、↑で対応。  
 
+--- 
+
 ### 「輸出コンプライアンスがありません」と表示され、テストが行えない
 iTunes Connect の TestFlight ページで、ビルド情報に「輸出コンプライアンスがありません」と出るだけで、  
 テストまでの手続きが行えなくなった。  
-時間が解決したのか（提出から１時間以上経過）、新しいビルドをアップロードしたからか、新しく AppStore 用のを提出したからなのか、  
-何が影響したのか分からないが、該当アイコンで「輸出コンプライアンス情報の提出」が出るようになった。  
+時間が解決したのか（提出から１時間以上経過）、新しいビルドをアップロードしたからか、  
+新しく AppStore 用のを提出したからなのか、何が影響したのか分からないが、  
+該当アイコンで「輸出コンプライアンス情報の提出」が出るようになった。  
 提出して「テスト中」にステータスが更新された。  
+  ↓ ↓ ↓  
+http://d.hatena.ne.jp/ishikawam/20170331/p1  
+直接 Info.plist に「<key>ITSAppUsesNonExemptEncryption</key><false/>」を追加する、  
+Visual Studio 開き、下部の source タブで key-value で追加する、で対処可能。  
+
+※Xcode 上だと「App Uses Non-Exempt Encryption」で表示される。  
+
+
 
 
 push_to_git_remote  
