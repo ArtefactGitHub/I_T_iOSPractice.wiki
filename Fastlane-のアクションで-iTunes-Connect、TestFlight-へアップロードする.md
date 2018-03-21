@@ -70,6 +70,13 @@ set_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion", value: _new_
 ```
 バージョンの指定がない場合、↑で対応。  
 
+### 「輸出コンプライアンスがありません」と表示され、テストが行えない
+iTunes Connect の TestFlight ページで、ビルド情報に「輸出コンプライアンスがありません」と出るだけで、  
+テストまでの手続きが行えなくなった。  
+時間が解決したのか（提出から１時間以上経過）、新しいビルドをアップロードしたからか、新しく AppStore 用のを提出したからなのか、  
+何が影響したのか分からないが、該当アイコンで「輸出コンプライアンス情報の提出」が出るようになった。  
+提出して「テスト中」にステータスが更新された。  
+
 
 push_to_git_remote  
 https://qiita.com/takecian/items/1b33c8dcb26db70e917e  
