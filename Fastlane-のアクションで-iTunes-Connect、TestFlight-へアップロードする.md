@@ -27,6 +27,8 @@ App Store Icon(1024×1024)に透明部分（アルファチャンネル）が設
 https://qiita.com/H_Crane/items/10a1be7f4a2809c698cd
 透過無くして再 deliver でアクションが通った。  
 
+---
+
 ## TestFlight  
 https://docs.fastlane.tools/actions/pilot/
 ```
@@ -41,3 +43,17 @@ Your Apple ID Username:
 ```
 と入力を促されてしまうので、 username:~~ とオプション指定した方が良さそう。  
 
+```
+ERROR ITMS-90171: "Invalid Bundle Structure - The binary file 'PracticeOpenGL.app/libSystem.dll.dylib' is not permitted. Your app can’t contain standalone executables or libraries, other than a valid CFBundleExecutable of supported bundles. Refer to the Bundle Programming Guide at https://developer.apple.com/go/?id=bundle-structure for information on the iOS app bundle structure."
+```
+https://qiita.com/hkomo746/items/3f659f961a02ec8ceafd  
+とあるが、自分のケースでは "AdHoc_Debug" だと上記エラーになり、"AdHoc_Release" だと問題無かった。  
+（恐らくデバッグ（シンボル）ビルド時に出力されるデバッグ情報ファイルとかか？）  
+
+```
+"Redundant Binary Upload. You've already uploaded a build with build number '1.0' for version number '1.0'. Make sure you increment the build string before you upload your app to iTunes Connect.
+```
+同一のビルドバージョンのアプリが既に存在しているのが原因なので、バージョンを変更してアップロードする必要がある。  
+基本 increment_build-number で問題無い。  
+直接指定する場合は、increment_build_number(build_number: "1.1.1.2") とすれば良さそう。  
+https://docs.fastlane.tools/actions/increment_build_number/  
