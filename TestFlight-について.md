@@ -1,4 +1,10 @@
 ### iTunesConnectテストユーザ(内部テストユーザ)の追加について
+テスターの追加方法  
+https://dev.classmethod.jp/smartphone/testflight-whole-process-2016-spring-01/  
+
+必要な役割：Admin、App Manager、Developer、Marketer、または Technical.  
+https://help.apple.com/itunes-connect/developer/#/dev839fb66e9  
+
 ```
 ※既に他のAppleDeveloperProgramに紐付いているAppleIDなど内部テストユーザとして追加できない場合は、以下の外部テストユーザとして追加する必要がある。  
 ```
