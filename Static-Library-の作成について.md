@@ -12,3 +12,8 @@ http://nerd0geek1.hatenablog.com/entry/2013/09/23/205246
 
 ### ビルド
 ビルドすると、プロジェクト下に DerivedData/〜/〜.a ライブラリが作成される。  
+
+
+
+https://github.com/lothrop/XamarinNative/blob/788628c3187c68634df526c8398d0963912fd6ea/iOS/iOS.csproj
+<MtouchExtraArgs>-gcc_flags "-L${ProjectDir} -lCLib.iOS -force_load ${ProjectDir}/libCLib.iOS.a"</MtouchExtraArgs>
