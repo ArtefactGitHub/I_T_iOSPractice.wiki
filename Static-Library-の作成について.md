@@ -14,6 +14,33 @@ http://nerd0geek1.hatenablog.com/entry/2013/09/23/205246
 ビルドすると、プロジェクト下に DerivedData/〜/〜.a ライブラリが作成される。  
 
 
+## リンクエラー
+```
+was built for newer iOS version (11.2) than being linked (11.0)
+```
+https://qiita.com/mo12ino/items/cc0b7929653640dc3117 
+を参考に、Info.plist「iOS Deployment Target」を11.2に変更。  
+
+```
+Undefined symbols for architecture arm64:
+      "_clib_add", referenced from:
+         -u command line option
+         (maybe you meant: _clib_add_internal)
+```
+https://ez-net.jp/article/0A/7RrII9dI/1LhpEKH-QiM8/  
+を参考に、Build Active Architecture Only で、Debug に設定されているYes をNo に変更。  
+エラー解消せず。  
+
+http://monogusa.hatenablog.com/entry/2014/06/30/204940  
+を参考に、ectures -> Architectures の値を「$(ARCHS_STANDARD)」から「armv7, armv7s」に変更。　　　
+エラー解消せず。  
+
+```
+Showing Recent Issues Invalid iOS deployment version '-miphoneos-version-min=11.2', iOS 10 is the maximum deployment target for 32-bit targets
+```
+http://korechipostit.hatenablog.com/entry/2017/10/31/203952  
+むしろ arrmv7 が入っているのがまずいということで arm64 だけに変更。  
+エラー解消せず。  
 
 https://github.com/lothrop/XamarinNative/blob/788628c3187c68634df526c8398d0963912fd6ea/iOS/iOS.csproj
 <MtouchExtraArgs>-gcc_flags "-L${ProjectDir} -lCLib.iOS -force_load ${ProjectDir}/libCLib.iOS.a"</MtouchExtraArgs>
