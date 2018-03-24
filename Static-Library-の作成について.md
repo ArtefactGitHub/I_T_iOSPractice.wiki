@@ -42,5 +42,27 @@ http://korechipostit.hatenablog.com/entry/2017/10/31/203952
 むしろ arrmv7 が入っているのがまずいということで arm64 だけに変更。  
 エラー解消せず。  
 
+リンカーの対処を全てに変更しても解消せず。  
+
+https://qiita.com/iseebi/items/36c4fe2bd0c996163db5  
+バインディングライブラリーの作成が必要なのか？  
+
+http://mattsudev.hatenablog.com/entry/2015/09/26/140222  
+バインディングライブラリーの作成。  
+
+https://msdn.microsoft.com/ja-jp/library/ez524kew.aspx  
+公式の「プロジェクト間参照」について  
+
+https://www.youtube.com/watch?time_continue=280&v=ZUoPLcmnf1o　　
+公式Youtube動画  
+・アプリのプロジェクトに lib~.a を配置し、ビルドアクションを「Bundle Resource」に設定する。  
+　　（アプリ側はライブラリ配置するだけ）  
+・アプリのソリューション下にバインディング用プロジェクトを配置する。  
+　　バインディングライブラリー作成後、アプリプロジェクトの「参照」＞「プロジェクト」で指定する。  
+
+
+
+--- 
+memo  
 https://github.com/lothrop/XamarinNative/blob/788628c3187c68634df526c8398d0963912fd6ea/iOS/iOS.csproj
 <MtouchExtraArgs>-gcc_flags "-L${ProjectDir} -lCLib.iOS -force_load ${ProjectDir}/libCLib.iOS.a"</MtouchExtraArgs>
