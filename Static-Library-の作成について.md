@@ -29,26 +29,26 @@ Undefined symbols for architecture arm64:
 ```
 https://ez-net.jp/article/0A/7RrII9dI/1LhpEKH-QiM8/  
 を参考に、Build Active Architecture Only で、Debug に設定されているYes をNo に変更。  
-エラー解消せず。  
 
 http://monogusa.hatenablog.com/entry/2014/06/30/204940  
 を参考に、ectures -> Architectures の値を「$(ARCHS_STANDARD)」から「armv7, armv7s」に変更。　　　
-エラー解消せず。  
 
 ```
 Showing Recent Issues Invalid iOS deployment version '-miphoneos-version-min=11.2', iOS 10 is the maximum deployment target for 32-bit targets
 ```
 http://korechipostit.hatenablog.com/entry/2017/10/31/203952  
-むしろ arrmv7 が入っているのがまずいということで arm64 だけに変更。  
+ターゲットを iOS11.2 にしていたので、むしろ arrmv7 が入れたのがまずいということで arm64 だけに変更。  
 エラー解消せず。  
 
-リンカーの対処を全てに変更しても解消せず。  
+「リンカーの動作」を全てに変更しても解消せず。  
 
 https://qiita.com/iseebi/items/36c4fe2bd0c996163db5  
 バインディングライブラリーの作成が必要なのか？  
 
+--- 
+
+## バインディングライブラリーの作成
 http://mattsudev.hatenablog.com/entry/2015/09/26/140222  
-バインディングライブラリーの作成。  
 
 https://msdn.microsoft.com/ja-jp/library/ez524kew.aspx  
 公式の「プロジェクト間参照」について  
@@ -61,8 +61,15 @@ https://www.youtube.com/watch?time_continue=280&v=ZUoPLcmnf1o　　
 　　バインディングライブラリー作成後、アプリプロジェクトの「参照」＞「プロジェクト」で指定する。  
 
 
+### VS上から端末に直接ビルド実行出来ない
+デバイス配置時に、provisioning が正しくないみたいなログが出力される。  
+Fastlane では問題無い。  
+→ 構成のプロビジョニングに、AdHoc と AppStore ２種類あって、指定が「自動」になっていたのが問題っぽい。  
+　　　　直接 AdHoc を指定して再ビルドすると端末へ流せた。  
+**ネイティブの処理が行われたことを確認出来た！**  
+
 
 --- 
 memo  
-https://github.com/lothrop/XamarinNative/blob/788628c3187c68634df526c8398d0963912fd6ea/iOS/iOS.csproj
+https://github.com/lothrop/XamarinNative/blob/788628c3187c68634df526c8398d0963912fd6ea/iOS/iOS.csproj  
 <MtouchExtraArgs>-gcc_flags "-L${ProjectDir} -lCLib.iOS -force_load ${ProjectDir}/libCLib.iOS.a"</MtouchExtraArgs>
