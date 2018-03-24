@@ -49,6 +49,7 @@ https://qiita.com/iseebi/items/36c4fe2bd0c996163db5
 
 ## バインディングライブラリーの作成
 http://mattsudev.hatenablog.com/entry/2015/09/26/140222  
+作成について  
 
 https://msdn.microsoft.com/ja-jp/library/ez524kew.aspx  
 公式の「プロジェクト間参照」について  
@@ -61,11 +62,11 @@ https://www.youtube.com/watch?time_continue=280&v=ZUoPLcmnf1o　　
 　　バインディングライブラリー作成後、アプリプロジェクトの「参照」＞「プロジェクト」で指定する。  
 
 
-### VS上から端末に直接ビルド実行出来ない
+#### VS上から端末に直接ビルド実行出来ない
 デバイス配置時に、provisioning が正しくないみたいなログが出力される。  
 Fastlane では問題無い。  
 → 構成のプロビジョニングに、AdHoc と AppStore ２種類あって、指定が「自動」になっていたのが問題っぽい。  
-　　　　直接 AdHoc を指定して再ビルドすると端末へ流せた。  
+　直接 AdHoc を指定して再ビルドすると端末へ流せた。  
 **ネイティブの処理が行われたことを確認出来た！**  
 
 
