@@ -2,3 +2,4 @@
 
 ```
 Msbuild /p:Configuration=AdHoc_Debug /p:Platform=iPhone /p:BuildIpa=true ./PracticeOpenGL.sln /t:Rebuild
+```
