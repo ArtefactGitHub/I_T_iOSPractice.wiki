@@ -83,13 +83,13 @@ Fastlane では問題無い。
 　（プロジェクトに含めていないので指定すらしていない）  
 　"-cxx"のオプションも不要（C++）の場合は必要？  
 ```
-// プロジェクトには含めていませんが、プロジェクトと同階層に静的ライブラリ生成用の
-// Xcode プロジェクト（Native以下）を配置しています。
+// プロジェクトには含めていませんが、プロジェクトと同階層に静的ライブラリ生成用の　Xcode プロジェクト（Native以下）を配置しています。
 // デバッグビルド用
 -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos/libCLib.a"
 // リリースビルド用
 -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos/libCLib.a"
 ```
+
 
 
 
