@@ -3,3 +3,4 @@
 ```
 Msbuild /p:Configuration=AdHoc_Debug /p:Platform=iPhone /p:BuildIpa=true ./PracticeOpenGL.sln /t:Rebuild
 ```
+ビルド構成でその他設定済みなので、書き換えたいオプションが無い限り上記コマンドで十分と思われる。  
