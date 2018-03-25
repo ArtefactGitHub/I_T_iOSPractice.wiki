@@ -79,12 +79,16 @@ Fastlane では問題無い。
 
 ・ライブラリをプロジェクトに配置しなくて良い  
 　構成の mtouch 引数で指定出来ていれば問題無い。  
-　ビルドアクションを Bundle Resource にしなくても問題無い（プロジェクトに含めていないので指定すらしていない）。  
+　ビルドアクションを Bundle Resource にしなくても問題無い。  
+　（プロジェクトに含めていないので指定すらしていない）  
+　"-cxx"のオプションも不要（C++）の場合は必要？  
 ```
+// プロジェクトには含めていませんが、プロジェクトと同階層に静的ライブラリ生成用の
+// Xcode プロジェクト（Native以下）を配置しています。
 // デバッグビルド用
--cxx -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos/libCLib.a"
+-gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos/libCLib.a"
 // リリースビルド用
--cxx -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos/libCLib.a"
+-gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos/libCLib.a"
 ```
 
 
