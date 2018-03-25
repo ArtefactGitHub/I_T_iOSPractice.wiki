@@ -71,9 +71,21 @@ Fastlane では問題無い。
 　直接 AdHoc を指定して再ビルドすると端末へ流せた。  
 **ネイティブの処理が行われたことを確認出来た！**  
 
+--- 
+
 ## 最小限、何が必要か検証
 ・Binding プロジェクトへの参照無しで実行可能  
-　→ ネイティヴ呼び出しのシグニチャを、どこかで正しく定義出来ていれば大丈夫そう？  
+　ネイティヴ呼び出しのシグニチャを、どこかで正しく定義出来ていれば大丈夫そう？  
+
+・ライブラリをプロジェクトに配置しなくて良い  
+　構成の mtouch 引数で指定出来ていれば問題無い。  
+　ビルドアクションを Bundle Resource にしなくても問題無い（プロジェクトに含めていないので指定すらしていない）。  
+```
+// デバッグビルド用
+-cxx -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Debug-iphoneos/libCLib.a"
+// リリースビルド用
+-cxx -gcc_flags "-L${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos -lCLib -force_load ${ProjectDir}/Native/CLib/DerivedData/CLib/Build/Products/Release-iphoneos/libCLib.a"
+```
 
 
 
