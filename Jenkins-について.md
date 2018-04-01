@@ -18,4 +18,12 @@ To have launchd start jenkins now and restart at login:
 Or, if you don't want/need a background service you can just run:
   jenkins
 ```
+---
 
+![2018-04-01 20 31 17](https://user-images.githubusercontent.com/31361778/38172705-45a3826a-35ec-11e8-9a29-3e783e01300b.png)
+ローカルに自動保存されたパスワードの入力を求められる。  
+
+---
+
+## ジョブの作成
+https://qiita.com/nadioo/items/919c1a92cc7020c1e64e
