@@ -27,3 +27,9 @@ Or, if you don't want/need a background service you can just run:
 
 ## ジョブの作成
 https://qiita.com/nadioo/items/919c1a92cc7020c1e64e
+
+### リポジトリがクローンされる場所
+```
+/Users/artefactmacmini/.jenkins/workspace
+```
+
