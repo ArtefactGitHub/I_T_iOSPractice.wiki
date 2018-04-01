@@ -12,3 +12,10 @@ jenkins: Java 1.8 is required to install this formula.JavaRequirement unsatisfie
 brew cask install caskroom/versions/java8
 ```
 
+```
+To have launchd start jenkins now and restart at login:
+  brew services start jenkins
+Or, if you don't want/need a background service you can just run:
+  jenkins
+```
+
