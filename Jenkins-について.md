@@ -33,3 +33,14 @@ https://qiita.com/nadioo/items/919c1a92cc7020c1e64e
 /Users/artefactmacmini/.jenkins/workspace
 ```
 
+```
+bundle exec fastlane dev_AdHoc
+```
+やるも、「bundler: command not found: fastlane」とエラー。  
+ワークスペースをよく見てみると実行ファイルの vendor/bundle が無い。  
+（Git管理下から除外しているため）  
+
+なのでインストール文を追加。
+```
+bundle install --path=vendor/bundle
+```
