@@ -44,3 +44,35 @@ bundle exec fastlane dev_AdHoc
 ```
 bundle install --path=vendor/bundle
 ```
+
+### シェルスクリプト実行と、環境変数の設定
+下記のようにCIで設定せず、「.env.default」ファイルで設定する方法もある。  
+（.envファイルは Git の監視から除外する）  
+https://docs.fastlane.tools/best-practices/keys/#dotenv
+
+```
+# 環境変数を設定しておく
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+export DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV"
+export SLACK_URL="https://hooks.slack.com/services/XXXXXXXX"
+export USER_NAME="XXXX@gmail.com"
+export APP_IDENTIFIER="com.artefact.PracticeOpenGL"
+export PLIST_FILE_PATH="./PracticeOpenGL/Info.plist"
+export SOLUTION_FILE_PATH="./PracticeOpenGL.sln"
+
+export XCODE_PROJECT_PATH="PracticeOpenGL/Native/CLib/"
+export RETURN_PATH_FROM_XCODE_PROJECT="../../../"
+export XCODE_BUILD_OUTPUT_PATH="PracticeOpenGL/Native/CLib/_Output/"
+export XCODE_PROJECT_NAME="CLib.xcodeproj"
+export XCODE_WORKSPACE_NAME="project.xcworkspace"
+export XCODE_CREATED_LIB_PATH="PracticeOpenGL/Native/CLib/DerivedData/CLib/Build/Intermediates.noindex/ArchiveIntermediates/CLib/BuildProductsPath/"
+
+
+# Fastlane
+bundle install --path=vendor/bundle
+bundle update fastlane
+bundle exec fastlane BuildLib
+bundle exec fastlane devAdHoc
+```
