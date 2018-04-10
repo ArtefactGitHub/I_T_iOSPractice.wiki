@@ -45,6 +45,8 @@ bundle exec fastlane dev_AdHoc
 bundle install --path=vendor/bundle
 ```
 
+---
+
 ### シェルスクリプト実行と、環境変数の設定
 下記のようにCIで設定せず、「.env.default」ファイルで設定する方法もある。  
 （.envファイルは Git の監視から除外する）  
