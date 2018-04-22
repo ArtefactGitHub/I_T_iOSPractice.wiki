@@ -13,12 +13,10 @@ https://help.apple.com/itunes-connect/developer/#/dev839fb66e9
 ※既に他のAppleDeveloperProgramに紐付いているAppleIDなど内部テストユーザとして追加できない場合は、以下の外部テストユーザとして追加する必要がある。  
 ```
 
-・テスト用端末で Apple ID サインインする  
-・TestFlight アプリを入れるため、App Store でサインインする  
-　　住所登録など必要  
-
-・TestFlight 起動？  
-　　※未検証  
+1. テスト用端末で Apple ID サインインする  
+2. TestFlight アプリを入れるため、App Store でサインインする  
+3. TestFlight 起動  
+（新しいバージョンがリリースされた場合、TestFlight 上でアップロード版を取得出来る）  
 
 ### TestFlight の運用方法について
 ```
@@ -31,4 +29,4 @@ TestFlightの外部テスターとして利用してもらうということに�
 https://qiita.com/koyopro/items/323e457cc39a75534aae  
 
 「申請するAppをそのままの状態で事前に確認出来る」点がメリットか。  
-（プロモーションコードから取得するアプリのチェックと同じ感じか？）  
+（プロモーションコードから取得するアプリのチェックと同じ感じ？）  
