@@ -1,9 +1,13 @@
+### ◆ 導入経緯
+Jenkins から fastlane を実行することで、作業の分散化を図る。  
+
+### ◆ 環境構築
 https://qiita.com/eightbeat/items/4b85be7d26f53dc54a9e
 https://qiita.com/snumano/items/9db59992b44ab64fec82
+http://www.project-unknown.jp/entry/jenkins01
 
-・Homebrew を入れる  
-・Java 8 を入れる  
-
+#### Homebrew を入れる  
+#### Java 8 を入れる  
 ```
 jenkins: Java 1.8 is required to install this formula.JavaRequirement unsatisfied!
 ```
@@ -12,69 +16,74 @@ jenkins: Java 1.8 is required to install this formula.JavaRequirement unsatisfie
 brew cask install caskroom/versions/java8
 ```
 
+#### 起動設定
 ```
 To have launchd start jenkins now and restart at login:
   brew services start jenkins
 Or, if you don't want/need a background service you can just run:
   jenkins
 ```
----
+↓
+```
+# 自動起動の設定
+$ launchctl load ~/Library/LaunchAgents/homebrew.mxcl.jenkins.plist
+# 自動起動の解除
+$ launchctl unload ~/Library/LaunchAgents/homebrew.mxcl.jenkins.plist
+```
+```
+# 手動起動
+$ jenkins
+```
 
+#### Jenkinsのロックを解除する
 ![2018-04-01 20 31 17](https://user-images.githubusercontent.com/31361778/38172705-45a3826a-35ec-11e8-9a29-3e783e01300b.png)
-ローカルに自動保存されたパスワードの入力を求められる。  
+安全にセットアップされるようにするためローカルに自動保存されたパスワードの入力を求められる。  
 
+#### リポジトリがクローンされる場所
+```
+/Users/XXXXXXXX/.jenkins/workspace
+```
+　
 ---
 
-## ジョブの作成
-https://qiita.com/nadioo/items/919c1a92cc7020c1e64e
+### ◆ シェルスクリプト実行と、環境変数の設定
 
-### リポジトリがクローンされる場所
+#### 「ビルド」のシェルスクリプト例
 ```
-/Users/artefactmacmini/.jenkins/workspace
-```
-
-```
-bundle exec fastlane dev_AdHoc
-```
-やるも、「bundler: command not found: fastlane」とエラー。  
-ワークスペースをよく見てみると実行ファイルの vendor/bundle が無い。  
-（Git管理下から除外しているため）  
-
-なのでインストール文を追加。
-```
-bundle install --path=vendor/bundle
-```
-
----
-
-### シェルスクリプト実行と、環境変数の設定
-下記のようにCIで設定せず、「.env.default」ファイルで設定する方法もある。  
-（.envファイルは Git の監視から除外する）  
-https://docs.fastlane.tools/best-practices/keys/#dotenv
-
-```
-# 環境変数を設定しておく
+# ===========================
+# 環境変数の設定
+# ===========================
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
 export DELIVER_ITMSTRANSPORTER_ADDITIONAL_UPLOAD_PARAMETERS="-t DAV"
 export SLACK_URL="https://hooks.slack.com/services/XXXXXXXX"
 export USER_NAME="XXXX@gmail.com"
-export APP_IDENTIFIER="com.artefact.PracticeOpenGL"
-export PLIST_FILE_PATH="./PracticeOpenGL/Info.plist"
-export SOLUTION_FILE_PATH="./PracticeOpenGL.sln"
+export APP_IDENTIFIER="com.XXXX.XXXX"
+export PLIST_FILE_PATH="./XXXX/Info.plist"
+export SOLUTION_FILE_PATH="./XXXX.sln"
 
-export XCODE_PROJECT_PATH="PracticeOpenGL/Native/CLib/"
-export RETURN_PATH_FROM_XCODE_PROJECT="../../../"
-export XCODE_BUILD_OUTPUT_PATH="PracticeOpenGL/Native/CLib/_Output/"
-export XCODE_PROJECT_NAME="CLib.xcodeproj"
-export XCODE_WORKSPACE_NAME="project.xcworkspace"
-export XCODE_CREATED_LIB_PATH="PracticeOpenGL/Native/CLib/DerivedData/CLib/Build/Intermediates.noindex/ArchiveIntermediates/CLib/BuildProductsPath/"
+export XCODE_PROJECT_PATH="XXXX/"
+export XCODE_BUILD_OUTPUT_PATH="XXXX/"
+export XCODE_PROJECT_NAME="XXXX.xcodeproj"
+export XCODE_WORKSPACE_NAME="XXXX.xcworkspace"
 
-
+# ===========================
 # Fastlane
+# ===========================
+# RubyGems のインストール
 bundle install --path=vendor/bundle
+
+# fastlane のアップデート
 bundle update fastlane
+
+# リンクする静的ライブラリのビルドレーン
 bundle exec fastlane BuildLib
+
+# ipa 作成用のビルドレーン
 bundle exec fastlane devAdHoc
 ```
+
+上記のようにCIで設定せず、「.env.default」ファイルで設定する方法もある。  
+（.envファイルは Git の監視から除外する）  
+https://docs.fastlane.tools/best-practices/keys/#dotenv
