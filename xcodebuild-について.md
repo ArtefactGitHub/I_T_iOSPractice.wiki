@@ -1,31 +1,31 @@
-### ビルド
-・公式  
-　https://developer.apple.com/legacy/library/documentation/Darwin/Reference/ManPages/man1/xcodebuild.1.html  
-
-ビルドしたいプロジェクトへ行き、
-cd path/to/xcode_project
-
-sdk の種類は -showsdks を指定すると
-xcodebuild -showsdks
-
--list を指定するとプロジェクトで定義されている configuration や target を確認
+https://developer.apple.com/legacy/library/documentation/Darwin/Reference/ManPages/man1/xcodebuild.1.html  
 
 ```
 lane :BuildLib do |options|
     #sh("cd ../#{XCODE_PROJECT_PATH}")
 
-    # Clean the project
-    xcclean(project: "./PracticeOpenGL/Native/CLib/CLib.xcodeproj")
+    # Clean
+    xcclean(project: "./XXXX/CLib.xcodeproj")
 
     clean_build_artifacts
 
+    # Debug のビルド構成を指定
     xcodebuild(
       archive: false,
-      scheme: 'CLib',
-      project: "./PracticeOpenGL/Native/CLib/CLib.xcodeproj",
+      scheme: 'XXXX',
+      project: "./XXXX/CLib.xcodeproj",
       configuration: "Debug",
-      derivedDataPath: "__Output/"
+      derivedDataPath: "XXXX/"
     )
-
   end
+```
+
+#### 利用可能な SDK の取得
+```
+xcodebuild -showsdks
+```
+
+#### 利用可能なターゲット、ビルド構成の取得
+```
+xcodebuild -list
 ```
