@@ -5,7 +5,3 @@
 [3.fastlane−ビルド](https://github.com/ArtefactGitHub/I_T_iOSPractice/wiki/3.fastlane%E2%88%92%E3%83%93%E3%83%AB%E3%83%89)
 
 [4.fastlane−AppStore へのアップロード](https://github.com/ArtefactGitHub/I_T_iOSPractice/wiki/4.fastlane%E2%88%92AppStore-%E3%81%B8%E3%81%AE%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89)
-
----
-画像が読み込めない
-xamarin 上でドラッグドロップして含めないとダメっぽい
