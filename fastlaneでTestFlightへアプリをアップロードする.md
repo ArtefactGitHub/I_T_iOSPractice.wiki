@@ -1,9 +1,9 @@
-### ◆pilot(upload_to_testflight)
+### ◆ pilot(upload_to_testflight)
 https://docs.fastlane.tools/actions/pilot/  
 fastlane を用いて、TestFlightテスターとビルドを管理するコマンド。  
 
 
-### ◆Fastfile サンプル
+### ◆ Fastfile サンプル
 ```
 desc 'Deploys the app to testflight'
   lane :test do |options|
@@ -19,12 +19,12 @@ desc 'Deploys the app to testflight'
   end
 ```
 
-### ◆fastlane 実行
+### ◆ fastlane 実行
 ```
 $ bundle exec fastlane test
 ```
 
-### ◆エラー対応など
+### ◆ エラー対応など
 #### Firewall 関連？の問題
 ```
 # If you are using pilot via the fastlane action, add the following to your Fastfile
@@ -77,7 +77,7 @@ set_info_plist_value(path: PLIST_FILE_PATH, key: "CFBundleVersion", value: _new_
 
 --- 
 
-### ◆「輸出コンプライアンスがありません」と表示され、テストが行えない
+### ◆ 「輸出コンプライアンスがありません」と表示され、テストが行えない
 iTunes Connect の TestFlight ページで、ビルド情報に「輸出コンプライアンスがありません」と出るだけで、  
 テストまでの手続きが行えなくなった。  
 時間が解決したのか（提出から１時間以上経過）、新しいビルドをアップロードしたからか、  
